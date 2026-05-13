@@ -7,6 +7,6 @@ public class SwordRoomFactory implements RoomFactory {
 
     @Override
     public Room createRoom() {
-        return new SwordRoom();
+        return new SwordRoom("Is that, no... The Sword of Crota?");
     }
 }

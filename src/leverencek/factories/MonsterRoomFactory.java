@@ -7,6 +7,7 @@ public class MonsterRoomFactory implements RoomFactory {
 
     @Override
     public Room createRoom() {
-        return new MonsterRoom();
+        return new MonsterRoom("You can feel the presence of Crota, son of Oryx. Dread consumes you.",
+                100, 50, 100);
     }
 }

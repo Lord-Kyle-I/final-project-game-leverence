@@ -12,10 +12,15 @@ public class GameManager {
     }
 
     private GameManager() {
-
+        game = new Game();
     }
 
     public Game getGame() {
         return game;
     }
+
+    public void setGame(Game game) {
+        this.game = game;
+    }
+
 }

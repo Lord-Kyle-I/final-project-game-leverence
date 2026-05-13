@@ -3,7 +3,8 @@ package leverencek.rooms;
 import leverencek.strategies.NormalStrategy;
 
 public class NormalRoom extends Room {
-    public NormalRoom() {
+    public NormalRoom(String warning) {
+        super(warning);
         setInteractStrategy(new NormalStrategy());
     }
 }

@@ -9,8 +9,9 @@ public abstract class Room {
     private Room westRoom;
 
     private InteractStrategy interactStrategy;
+    private String warning;
 
-    public Room() { }
+    public Room(String warning) { this.warning = warning; }
 
     public void setInteractStrategy(InteractStrategy interactStrategy) {
         this.interactStrategy = interactStrategy;
@@ -52,5 +53,18 @@ public abstract class Room {
         interactStrategy.interact(this);
     }
 
+    private void playWarning() {
+        System.out.println(warning);
+    }
 
+    public void playWarnings() {
+        System.out.print("To your north...");
+        northRoom.playWarning();
+        System.out.print("To your south...");
+        southRoom.playWarning();
+        System.out.print("To your east...");
+        eastRoom.playWarning();
+        System.out.print("To your west...");
+        westRoom.playWarning();
+    }
 }

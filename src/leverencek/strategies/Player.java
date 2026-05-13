@@ -1,35 +1,77 @@
 package leverencek.strategies;
 
+import leverencek.Game;
+import leverencek.GameManager;
+import leverencek.IOFacade;
 import leverencek.rooms.Room;
 
 public class Player {
     private String name;
+    private Room lastRoom;
     private Room currentRoom;
     private double health;
     private boolean hasSword;
 
-    public Player(Room room) {
+    public Player(Room room, Double health) {
         // TODO: Need to get name here from user
         currentRoom = room;
-        health = 100;
+        this.health = health;
     }
 
     public void takeTurn() {
         currentRoom.interact();
-        if (isAlive()) {
+        boolean hasWon = GameManager.getInstance().getGame().hasWon();
+        if (isAlive() && !hasWon) {
+            currentRoom.playWarnings();
+            System.out.println();
             if(health > 50) {
                 System.out.println("Your in good spirits and the darkness is present, but not overwhelming");
             } else if (health > 25) {
-                System.out.println("Your in good spirits and the darkness is present, but not overwhelming");
+                System.out.println("The thralls seem to be getting closer...");
             } else {
-
+                System.out.println("The darkness is nearly consuming.");
             }
-            System.out.println("Where do you wish to ");
+            char direction = IOFacade.getLetter("\n\nWhere do you wish to move to? (n/s/e/w)");
+            boolean tryAgain = true;
+            lastRoom = currentRoom;
+            while(tryAgain) {
+                switch (direction) {
+                    case 'n':
+                        currentRoom = currentRoom.getNorthRoom();
+                        tryAgain = false;
+                        break;
+                    case 's':
+                        currentRoom = currentRoom.getSouthRoom();
+                        tryAgain = false;
+                        break;
+                    case 'e':
+                        currentRoom = currentRoom.getEastRoom();
+                        tryAgain = false;
+                        break;
+                    case 'w':
+                        currentRoom = currentRoom.getWestRoom();
+                        tryAgain = false;
+                        break;
+                    default:
+                        direction = IOFacade.getLetter("Please enter a proper input.");
+                        break;
+                }
+            }
+        } else if(!hasWon) {
+            System.out.println("You're overwhelmed by hundreds of thrall. The darkness has consumed you.");
         }
     }
 
     protected void setHasSword(boolean hasSword) {
         this.hasSword = hasSword;
+    }
+
+    public Room getLastRoom() {
+        return lastRoom;
+    }
+
+    public boolean hasSword() {
+        return hasSword;
     }
 
     protected void takeDamage(double damage) {
@@ -42,5 +84,13 @@ public class Player {
 
     protected void setCurrentRoom(Room currentRoom) {
         this.currentRoom = currentRoom;
+    }
+
+    public double getHealth() {
+        return health;
+    }
+
+    protected Room getCurrentRoom() {
+        return currentRoom;
     }
 }

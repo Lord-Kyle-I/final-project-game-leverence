@@ -1,7 +1,7 @@
 package leverencek;
 
 public class Main {
-void main() {
-
+    void main() {
+       GameManager.getInstance().getGame().run();
     }
 }

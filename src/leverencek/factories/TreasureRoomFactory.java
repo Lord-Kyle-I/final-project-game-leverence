@@ -7,6 +7,6 @@ public class TreasureRoomFactory implements RoomFactory {
 
     @Override
     public Room createRoom() {
-        return new TreasureRoom();
+        return new TreasureRoom("A light...");
     }
 }

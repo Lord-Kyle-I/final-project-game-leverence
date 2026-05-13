@@ -1,6 +1,7 @@
 package leverencek;
 
 import leverencek.factories.*;
+import leverencek.rooms.EmptyRoom;
 import leverencek.rooms.Room;
 import leverencek.strategies.Player;
 
@@ -20,6 +21,8 @@ public class Game {
     private RoomFactory portalRoomFactory;
     private RoomFactory swordRoomFactory;
     private RoomFactory treasureRoomFactory;
+    private boolean hasWon;
+    public static EmptyRoom emptyRoom = new EmptyRoom("Pitch blackness.");
 
     public Game() {
         normalRoomFactory = new NormalRoomFactory();
@@ -27,13 +30,21 @@ public class Game {
         portalRoomFactory = new PortalRoomFactory();
         swordRoomFactory = new SwordRoomFactory();
         treasureRoomFactory = new TreasureRoomFactory();
+        hasWon = false;
         generateRooms();
-        player = new Player(startRoom);
+        player = new Player(startRoom, 100.0);
     }
 
     public void run() {
-        while(player.isAlive()) {
+        while(player.isAlive() && !hasWon) {
             player.takeTurn();
+        }
+
+        if(IOFacade.getLetter("Press 'y' to reset the game.") == 'y') {
+            GameManager.getInstance().setGame(new Game());
+            GameManager.getInstance().getGame().run();
+        } else {
+            System.out.println("Thanks for playing!");
         }
     }
 
@@ -51,7 +62,7 @@ public class Game {
                         startRoom = rooms[i][j];
                         break;
                     case ".":
-                        rooms[i][j] = null;
+                        rooms[i][j] = emptyRoom;
                         break;
                     case "|":
                         rooms[i][j] = normalRoomFactory.createRoom();
@@ -79,26 +90,35 @@ public class Game {
         }
     }
     private void setRoomLocations(Room room, int i, int j) {
-        if(i - 1 >= 0) {
-            room.setNorthRoom(rooms[i - 1][j]);
-        } else {
-            room.setNorthRoom(null);
+        if (room != null) {
+            if(i - 1 >= 0) {
+                room.setNorthRoom(rooms[i - 1][j]);
+            } else {
+                room.setNorthRoom(emptyRoom);
+            }
+            if(i + 1 < rooms.length) {
+                room.setSouthRoom(rooms[i + 1][j]);
+            } else {
+                room.setSouthRoom(emptyRoom);
+            }
+            if(j - 1 >= 0) {
+                room.setWestRoom(rooms[i][j - 1]);
+            } else {
+                room.setWestRoom(emptyRoom);
+            }
+            if(j + 1 < rooms[i].length) {
+                room.setEastRoom(rooms[i][j + 1]);
+            } else {
+                room.setEastRoom(emptyRoom);
+            }
         }
-        if(i + 1 < rooms.length) {
-            room.setSouthRoom(rooms[i + 1][j]);
-        } else {
-            room.setSouthRoom(null);
-        }
-        if(j - 1 >= 0) {
-            room.setWestRoom(rooms[i][j - 1]);
-        } else {
-            room.setWestRoom(null);
-        }
-        if(j + 1 < rooms[i].length) {
-            room.setEastRoom(rooms[i][j + 1]);
-        } else {
-            room.setEastRoom(null);
-        }
+    }
 
+    public void setHasWon(boolean hasWon) {
+        this.hasWon = hasWon;
+    }
+
+    public boolean hasWon() {
+        return hasWon;
     }
 }
