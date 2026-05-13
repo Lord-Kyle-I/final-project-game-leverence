@@ -5,7 +5,7 @@ import leverencek.IOFacade;
 import leverencek.rooms.Room;
 
 public class Player {
-    private String name;
+    private final String name;
     private Room lastRoom;
     private Room currentRoom;
     private double health;

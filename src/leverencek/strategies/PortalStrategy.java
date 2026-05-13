@@ -6,7 +6,7 @@ import leverencek.rooms.Room;
 import java.util.Random;
 
 public class PortalStrategy implements InteractStrategy {
-    private Random random;
+    private final Random random;
 
     public PortalStrategy(Random random) {
         this.random = random;

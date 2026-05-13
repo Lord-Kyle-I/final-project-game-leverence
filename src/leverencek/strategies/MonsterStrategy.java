@@ -5,8 +5,8 @@ import leverencek.rooms.Room;
 
 public class MonsterStrategy implements InteractStrategy{
     private double monsterHealth;
-    private double monsterDamageModifier;
-    private double monsterAttackPower;
+    private final double monsterDamageModifier;
+    private final double monsterAttackPower;
 
 
     public MonsterStrategy(double monsterHealth, double monsterDamageModifier, double monsterAttackPower) {
