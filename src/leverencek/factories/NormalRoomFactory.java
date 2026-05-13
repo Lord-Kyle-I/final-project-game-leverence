@@ -7,6 +7,6 @@ public class NormalRoomFactory implements RoomFactory {
 
     @Override
     public Room createRoom() {
-        return new NormalRoom("The path ahead is dark.");
+        return new NormalRoom("The path ahead is dark.", 5);
     }
 }
