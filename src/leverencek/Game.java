@@ -5,6 +5,8 @@ import leverencek.rooms.EmptyRoom;
 import leverencek.rooms.Room;
 import leverencek.strategies.Player;
 
+import java.util.Scanner;
+
 public class Game {
     private Player player;
     private final String[][] ROOM_TEMPLATE =
@@ -21,6 +23,8 @@ public class Game {
     private RoomFactory portalRoomFactory;
     private RoomFactory swordRoomFactory;
     private RoomFactory treasureRoomFactory;
+    private String lore = "After having his soul banished and his brood all but devastated, Guardians must exact their vengeance against Crota, Son of Oryx by taking their fight into the depths of the Hellmouth and bear their blades against the God Knight himself; bringing a swift end at his own throne world. \"We fight a war against false hope, Crota. We chase a god called the Traveler, a huckster god who baits young life into building houses for it. These houses are unsafe, for they cannot stand against my Hive. And these houses are a trap — for they lead young life away from the blade and the tooth, which are the tools of survival and the means of ascension. […] Thus I name you Crota, Eater of Hope.\"\n" +
+            "— Oryx, the Taken King\n";
     private boolean hasWon;
     public static EmptyRoom emptyRoom = new EmptyRoom("Pitch blackness.");
 
@@ -33,6 +37,19 @@ public class Game {
         hasWon = false;
         generateRooms();
         player = new Player(startRoom, 100.0);
+        Scanner scanner = new Scanner(lore);
+        int count = 0;
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append(String.format("Welcome %s.\n\n", player.getName()));
+        while (scanner.hasNext()) {
+            stringBuilder.append(scanner.next() + " ");
+            count++;
+            if(count >= 15) {
+                stringBuilder.append("\n");
+                count = 0;
+            }
+        }
+        System.out.println(stringBuilder + "\n\n");
     }
 
     public void run() {

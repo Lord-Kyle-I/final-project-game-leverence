@@ -1,6 +1,5 @@
 package leverencek.strategies;
 
-import leverencek.Game;
 import leverencek.GameManager;
 import leverencek.IOFacade;
 import leverencek.rooms.Room;
@@ -13,7 +12,7 @@ public class Player {
     private boolean hasSword;
 
     public Player(Room room, Double health) {
-        // TODO: Need to get name here from user
+        name = IOFacade.getString("Enter your name, guardian: ");
         currentRoom = room;
         this.health = health;
     }
@@ -92,5 +91,9 @@ public class Player {
 
     protected Room getCurrentRoom() {
         return currentRoom;
+    }
+
+    public String getName() {
+        return name;
     }
 }
