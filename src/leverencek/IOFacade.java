@@ -1,9 +1,10 @@
 package leverencek;
 
+import java.io.InputStream;
 import java.util.Scanner;
 
 public class IOFacade {
-    private final static Scanner input = new Scanner(System.in);
+    private static Scanner input = new Scanner(System.in);
 
     public static char getLetter(String message) {
         System.out.println(message);
@@ -13,5 +14,9 @@ public class IOFacade {
     public static String getString(String message) {
         System.out.println(message);
         return input.next();
+    }
+
+    public void setInput(InputStream inputStream) {
+        input = new Scanner(inputStream);
     }
 }
