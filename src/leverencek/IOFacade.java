@@ -16,7 +16,7 @@ public class IOFacade {
         return input.next();
     }
 
-    public void setInput(InputStream inputStream) {
+    public static void setInput(InputStream inputStream) {
         input = new Scanner(inputStream);
     }
 }

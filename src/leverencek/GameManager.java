@@ -3,6 +3,7 @@ package leverencek;
 public class GameManager {
     private static GameManager instance;
     private Game game;
+    private Game lastState;
 
     public static GameManager getInstance() {
         if(instance == null) {
@@ -23,4 +24,11 @@ public class GameManager {
         this.game = game;
     }
 
+    public Game getLastState() {
+        return lastState;
+    }
+
+    public void setLastState(Game lastState) {
+        this.lastState = lastState;
+    }
 }

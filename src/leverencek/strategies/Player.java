@@ -30,6 +30,7 @@ public class Player {
             } else {
                 System.out.println("The darkness is nearly consuming.");
             }
+            GameManager.getInstance().setLastState(GameManager.getInstance().getGame());
             char direction = IOFacade.getLetter("\n\nWhere do you wish to move to? (n/s/e/w)");
             boolean tryAgain = true;
             lastRoom = currentRoom;
@@ -51,6 +52,12 @@ public class Player {
                         currentRoom = currentRoom.getWestRoom();
                         tryAgain = false;
                         break;
+                    // This case is purely for testing purposes. Uncomment when doing tests
+//                    case 't':
+//                        GameManager.getInstance().getGame().setHasWon(true);
+//                        GameManager.getInstance().setGame(null);
+//                        tryAgain = false;
+//                        break;
                     default:
                         direction = IOFacade.getLetter("Please enter a proper input.");
                         break;
